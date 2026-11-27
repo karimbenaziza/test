@@ -22,6 +22,9 @@ Contraintes mesurées sur la description : **20 000 caractères max** ; `<style>
 
 Pixel : laissé en USD comme demandé.
 
+
+**Jeu de visuels n°2 (centré produit, 27/11/2026)** — `public/lumiguard/photos/assets/p1…p9.png` (1080×1080), même copie approuvée et même angle « coupures d'électricité » : packshot, jour/nuit, marches, interrupteur, passage, installation, sans branchement, packs, commande. Rendus 3D du rouleau (`components/lumiguard/roll-photo.tsx`), marqués « Visuel d'illustration » — à remplacer par de vraies photos dès que possible. Régénération : `node scripts/lumiguard-assets.mjs http://localhost:3100/lumiguard/photos public/lumiguard/photos`.
+
 ---
 
 ## 1. Statut initial (avant mise en ligne)
