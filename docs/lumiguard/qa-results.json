@@ -1,0 +1,262 @@
+[
+  {
+    "name": "no horizontal overflow @360px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @360px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal overflow @390px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @390px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal overflow @430px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @430px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal overflow @768px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @768px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal overflow @1024px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @1024px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal overflow @1440px",
+    "pass": true,
+    "detail": "scrollWidth-innerWidth=0"
+  },
+  {
+    "name": "hero CTA above the fold @1440px",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "hero headline exact",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "hero subheadline exact",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "primary CTA label",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "starting price shown",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "toggle → day",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "toggle → night",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "comparison slider moves",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sticky CTA visible after hero",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sticky CTA default copy",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Pack Maison preselected",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "price decouverte",
+    "pass": true,
+    "detail": "22 900 FCFA / card 22 900 FCFA"
+  },
+  {
+    "name": "rolls decouverte",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "name": "savings decouverte",
+    "pass": true,
+    "detail": "—"
+  },
+  {
+    "name": "checkout link decouverte",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?pack=1&cv=A"
+  },
+  {
+    "name": "price maison",
+    "pass": true,
+    "detail": "38 930 FCFA / card 38 930 FCFA"
+  },
+  {
+    "name": "rolls maison",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "name": "savings maison",
+    "pass": true,
+    "detail": "− 6 870 FCFA"
+  },
+  {
+    "name": "checkout link maison",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?pack=2&cv=A"
+  },
+  {
+    "name": "price complet",
+    "pass": true,
+    "detail": "54 960 FCFA / card 54 960 FCFA"
+  },
+  {
+    "name": "rolls complet",
+    "pass": true,
+    "detail": "3"
+  },
+  {
+    "name": "savings complet",
+    "pass": true,
+    "detail": "− 13 740 FCFA"
+  },
+  {
+    "name": "checkout link complet",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?pack=3&cv=A"
+  },
+  {
+    "name": "per-roll Complet",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "per-roll Maison",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sticky CTA shows selected pack",
+    "pass": true,
+    "detail": "Pack Maison · 2 rouleaux\n38 930 FCFA\nCommander →"
+  },
+  {
+    "name": "FAQ opens",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "FAQ hides unverified answers",
+    "pass": true,
+    "detail": "12 items"
+  },
+  {
+    "name": "event lg_day_night_toggle",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "event lg_compare_slider",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "event lg_bundle_select",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "event lg_faq_open",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no PII in dataLayer",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "gallery advances",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console / page errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "variant A keeps hero copy",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "variant A forwards attribution",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?utm_source=facebook&pack=2&cv=A"
+  },
+  {
+    "name": "variant B keeps hero copy",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "variant B forwards attribution",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?utm_source=facebook&pack=2&cv=B"
+  },
+  {
+    "name": "variant C keeps hero copy",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "variant C forwards attribution",
+    "pass": true,
+    "detail": "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir?utm_source=facebook&pack=2&cv=C"
+  }
+]

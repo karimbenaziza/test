@@ -65,3 +65,16 @@
     @apply font-sans font-extrabold tracking-[-0.03em] leading-[0.92];
   }
 }
+
+/* ——— LumiGuard™ scene transitions ——— */
+.lg-fill { transition: fill 0.9s ease, opacity 0.9s ease; }
+.lg-op { transition: opacity 1.1s ease; }
+.lg-stroke { transition: stroke 0.9s ease; }
+@keyframes lg-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.lg-rise { animation: lg-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lg-noscroll::-webkit-scrollbar { display: none; }
+.lg-noscroll { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lg-fill, .lg-op, .lg-stroke { transition: none; }
+  .lg-rise { animation: none; }
+}

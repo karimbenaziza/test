@@ -23,6 +23,14 @@ const config: Config = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         ink: "#111111",
+        // LumiGuard™ palette — "From darkness to visible landmarks"
+        lg: {
+          night: "#080D0B",
+          forest: "#10251A",
+          glow: "#B8FF65",
+          ivory: "#F5F5EF",
+          mist: "#929D96",
+        },
         canvas: "#FAFAFA",
         brand: {
           green: "#18C37E",
@@ -54,6 +62,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         xl: "1rem",
