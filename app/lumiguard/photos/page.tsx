@@ -138,23 +138,23 @@ export default function Photos() {
         </div>
       </Frame>
 
-      {/* P6 — Installation, daylight */}
-      <Frame asset="p6-installation" bg={DAY_BG} dark={false}>
+      {/* P6 — Installation */}
+      <Frame asset="p6-installation" bg={NIGHT_BG}>
         <div className="relative p-16">
-          <Brand dark={false} />
+          <Brand />
           <p className={`${H} mt-5 text-[84px]`}>Une installation simple.</p>
-          <p className="mt-4 max-w-[860px] text-[32px] leading-snug text-lg-night/70">Coupez à la longueur voulue, retirez la protection, appuyez sur une surface propre et sèche.</p>
+          <p className="mt-4 max-w-[860px] text-[32px] leading-snug text-lg-ivory/80">Coupez à la longueur voulue, retirez la protection, appuyez sur une surface propre et sèche.</p>
         </div>
-        <RollPhoto className="absolute bottom-[140px] left-[40px] w-[560px]" tail={false} />
-        {/* cut strip lying on the table */}
-        <div className="absolute bottom-[210px] right-[70px] h-[46px] w-[400px] rotate-[-8deg] rounded-[6px] bg-[#EEF2D8] shadow-[0_14px_24px_-10px_rgba(0,0,0,0.35)]">
-          <div className="absolute inset-y-0 right-0 w-[120px] rounded-r-[6px] bg-white/70" />
+        <RollPhoto glow className="absolute bottom-[150px] left-[30px] w-[560px]" tail={false} />
+        {/* cut strip, glowing */}
+        <div className="absolute bottom-[220px] right-[70px] h-[46px] w-[400px] rotate-[-8deg] rounded-[6px] bg-lg-glow shadow-[0_0_40px_6px_rgba(184,255,101,0.35)]">
+          <div className="absolute inset-y-0 right-0 w-[120px] rounded-r-[6px] bg-white/45" />
         </div>
-        <Scissors className="absolute bottom-[290px] right-[150px] h-[150px] w-[150px] rotate-[-20deg] text-lg-night/80" strokeWidth={1.4} />
-        <div className="absolute bottom-16 left-16 right-16 flex justify-between text-[28px] font-bold text-lg-forest">
-          <span>1 · Coupez</span>
-          <span>2 · Retirez</span>
-          <span>3 · Appuyez</span>
+        <Scissors className="absolute bottom-[300px] right-[150px] h-[150px] w-[150px] rotate-[-20deg] text-lg-ivory/85" strokeWidth={1.4} />
+        <div className="absolute bottom-16 left-16 right-16 flex justify-between gap-4">
+          {["1 · Coupez", "2 · Retirez", "3 · Appuyez"].map((t, i) => (
+            <span key={t} className={`rounded-full px-7 py-3 text-[28px] font-bold ${i === 2 ? "bg-lg-glow text-lg-night" : "bg-white/10 text-lg-ivory"}`}>{t}</span>
+          ))}
         </div>
       </Frame>
 
@@ -182,28 +182,32 @@ export default function Photos() {
       </Frame>
 
       {/* P8 — Packs */}
-      <Frame asset="p8-packs" bg={DAY_BG} dark={false}>
+      <Frame asset="p8-packs" bg={NIGHT_BG}>
         <div className="p-14">
-          <p className={`${H} text-[70px]`}>Plus de repères. Plus d'économies.</p>
+          <Brand />
+          <p className={`${H} mt-5 text-[70px]`}>Plus de repères. Plus d'économies.</p>
           <div className="mt-12 space-y-8">
             {PACKS.map((p) => {
               const pr = priceOf(p);
               const rec = p.id === "maison";
               return (
-                <div key={p.id} className={`relative flex items-center gap-4 rounded-[30px] bg-white px-7 py-8 ${rec ? "ring-[5px] ring-lg-night" : "ring-2 ring-black/10"}`}>
-                  {p.badge && <span className={`absolute -top-5 right-8 rounded-full px-5 py-2 text-[22px] font-bold ${rec ? "bg-lg-glow text-lg-night" : "bg-lg-night text-lg-glow"}`}>{p.badge}</span>}
+                <div
+                  key={p.id}
+                  className={`relative flex items-center gap-4 rounded-[30px] px-7 py-8 ${rec ? "bg-lg-forest ring-[4px] ring-lg-glow shadow-[0_0_50px_-6px_rgba(184,255,101,0.45)]" : "bg-white/[0.06] ring-2 ring-white/15"}`}
+                >
+                  {p.badge && <span className={`absolute -top-5 right-8 rounded-full px-5 py-2 text-[22px] font-bold ${rec ? "bg-lg-glow text-lg-night" : "bg-lg-ivory text-lg-night"}`}>{p.badge}</span>}
                   <div className="flex w-[300px] shrink-0 items-end">
                     {Array.from({ length: p.rolls }, (_, i) => (
-                      <RollPhoto key={i} tail={false} className={`w-[150px] ${i > 0 ? "-ml-[75px]" : ""}`} />
+                      <RollPhoto key={i} glow tail={false} className={`w-[150px] ${i > 0 ? "-ml-[75px]" : ""}`} />
                     ))}
                   </div>
                   <div className="flex-1">
                     <p className="font-display text-[38px] font-extrabold leading-tight">{p.name}</p>
-                    <p className="text-[24px] text-lg-night/60">{p.rolls} rouleau{p.rolls > 1 ? "x" : ""}{p.discountPct > 0 && ` · −${p.discountPct} %`}</p>
+                    <p className="text-[24px] text-lg-ivory/65">{p.rolls} rouleau{p.rolls > 1 ? "x" : ""}{p.discountPct > 0 && ` · −${p.discountPct} %`}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-display text-[42px] font-extrabold">{fcfa(pr.total)}</p>
-                    {p.discountPct > 0 && <p className="text-[24px] text-lg-night/45 line-through">{fcfa(pr.regular)}</p>}
+                    <p className={`font-display text-[42px] font-extrabold ${rec ? "text-lg-glow" : ""}`}>{fcfa(pr.total)}</p>
+                    {p.discountPct > 0 && <p className="text-[24px] text-lg-ivory/45 line-through">{fcfa(pr.regular)}</p>}
                   </div>
                 </div>
               );
