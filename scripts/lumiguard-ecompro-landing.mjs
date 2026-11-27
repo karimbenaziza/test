@@ -40,17 +40,36 @@ const bold = (s) =>
   }).join("");
 
 const G = "#B8FF65", NIGHT = "#080D0B", FOREST = "#10251A";
-const img = (k, alt) => `<img src="${CDN}${IMG[k]}.png" alt="${alt}" style="display:block;width:100%;height:auto;border-radius:20px;margin:14px 0" />`;
+const imgTag = (k, alt) => `<img src="${CDN}${IMG[k]}.png" alt="${alt}" style="display:block;width:100%;height:auto;border-radius:20px;margin:14px 0" />`;
+// On the standalone page, key visuals are clickable and lead to the order form.
+const LINKED = new Set(["packshot", "packs", "closing"]);
+const img = (k, alt) =>
+  process.argv.includes("--page") && LINKED.has(k)
+    ? `<a href="https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir">${imgTag(k, alt)}</a>`
+    : imgTag(k, alt);
 const P = (t) => `<p>${t}</p>`;
-const box = (inner, bg = NIGHT) => `<div style="background:${bg};color:#F5F5EF;border-radius:20px;padding:18px 20px;margin:14px 0">${inner}</div>`;
+const PAGE = process.argv.includes("--page");
+// Content pages strip background/padding/line-height (tested live): plain dark text there.
+const box = (inner, bg = NIGHT) =>
+  PAGE ? `<div style="margin:14px 0">${inner.replaceAll(`color:${G}`, `color:${FOREST}`)}</div>` : `<div style="background:${bg};color:#F5F5EF;border-radius:20px;padding:18px 20px;margin:14px 0">${inner}</div>`;
 const h = (t) => `<p style="font-size:20px;line-height:1.25;font-weight:800;margin:22px 0 8px">${t}</p>`;
+
+// `--page`: standalone content page (no order box), so add order buttons.
+const PRODUCT_URL = "https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir";
+const cta = (label = "🛒 Commander maintenant") =>
+  PAGE
+    ? // Content pages also strip background/border/padding/box-shadow from links, so the
+    // call to action is a large underlined link (opens the product page).
+    `<p style="text-align:center;margin:18px 0"><a href="${PRODUCT_URL}" style="color:${FOREST};font-weight:800;font-size:21px;text-decoration:underline">👉 ${label.replace(/^🛒 /, "")} →</a></p><p style="text-align:center;font-size:13px;margin:0 0 14px">🚚 Livraison offerte · 💵 Paiement à la livraison</p>`
+    : "";
 
 const o = [];
 
 // Hook (approved hero, bold)
-o.push(P(`${bold("LE COURANT EST COUPÉ ? GARDEZ VOS REPÈRES.")} 💡🔌`));
+if (!PAGE) o.push(P(`${bold("LE COURANT EST COUPÉ ? GARDEZ VOS REPÈRES.")} 💡🔌`));
 o.push(P("Vos escaliers, vos interrupteurs, vos zones de passage. Marquez les endroits essentiels de votre maison pour mieux les retrouver dans le noir. 🏠🌙"));
 o.push(img("packshot", "Rouleau LumiGuard™ dans le noir"));
+o.push(PAGE ? `<p style="text-align:center">À partir de <b style="font-size:22px">22 900 FCFA</b></p>` + cta() : "");
 
 // Problem
 o.push(h("😩 Il suffit que le courant soit coupé…"));
@@ -61,6 +80,7 @@ o.push(box(`<p style="margin:0 0 6px">❓ Où est l'interrupteur ?</p><p style="
 o.push(P(`🔥 Découvrez <b>LumiGuard™</b>, le ruban photoluminescent qui vous aide à retrouver les endroits essentiels de votre maison dans l'obscurité !`));
 o.push(img("dayNight", "LumiGuard™ le jour et dans le noir"));
 o.push(P("💡 <b>Le jour, il capte la lumière. Dans le noir, il révèle vos repères.</b>"));
+o.push(cta("Je veux garder mes repères"));
 
 // Benefits with visuals
 o.push(h("✨ Quand tout s'éteint, l'essentiel reste repérable"));
@@ -89,6 +109,8 @@ o.push(
   ).join("")
 );
 
+o.push(cta("🛒 Choisir mon pack"));
+
 // Trust
 o.push(box(`<p style="margin:0 0 6px">🚚 <b>Livraison offerte</b></p><p style="margin:0 0 6px">💵 <b>Paiement à la livraison</b> : rien à payer maintenant</p><p style="margin:0">📞 <b>Nous vous appelons pour confirmer</b> votre commande</p>`));
 
@@ -110,6 +132,7 @@ o.push(h("❓ Vous avez des questions ?"));
 o.push(img("closing", "Le courant est coupé ? Gardez vos repères."));
 o.push(P("❤️ <b>La prochaine fois que le courant sera coupé, gardez vos repères.</b>"));
 o.push(P("🛒 <b>Commandez votre LumiGuard™ dès maintenant, à partir de 22 900 FCFA : livraison offerte et paiement à la livraison !</b> ✨"));
+o.push(cta());
 
 const html = o.join("\n");
 if (html.length >= 19900) {

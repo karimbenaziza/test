@@ -27,6 +27,9 @@ Pixel : laissé en USD comme demandé.
 
 ---
 
+
+**Page dédiée (27/11/2026)** — https://littledakar.com/pages/lumiguard (page `cmwzl3sg303lxd8fko5cajopl`), générée par `node scripts/lumiguard-ecompro-landing.mjs --page`. La fiche produit garde la description courte (style Securimax). Les pages de contenu eComPRO suppriment `background`, `padding`, `border`, `box-shadow` et `line-height` : pas de boutons pleins ni d'encadrés colorés ; les appels à l'action sont des liens soulignés et 5 visuels cliquables, qui ouvrent la fiche produit dans un nouvel onglet (imposé par la plateforme).
+
 ## 1. Statut initial (avant mise en ligne)
 
 | Élément | Statut |
