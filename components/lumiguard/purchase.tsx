@@ -184,7 +184,7 @@ export function OfferSection() {
               <div className="mt-4 flex items-end justify-between border-t border-white/15 pt-4">
                 <span className="font-body text-sm text-lg-ivory/70">
                   Montant total à payer
-                  <span className="block text-[11px] text-lg-ivory/45">hors frais de livraison</span>
+                  {!STORE.freeDelivery && <span className="block text-[11px] text-lg-ivory/45">hors frais de livraison</span>}
                 </span>
                 <span className="whitespace-nowrap font-display text-[26px] font-extrabold tracking-tight text-lg-glow sm:text-3xl" data-testid="sum-total">
                   {fcfa(price.total)}

@@ -5,7 +5,26 @@ Promesse : **Vos repères, même dans le noir.**
 
 ---
 
-## 1. Statut en un coup d'œil
+## 0. MISE À JOUR — page en ligne sur Little Dakar (27/11/2026)
+
+**URL publique : https://littledakar.com/products/lumiguard-vos-reperes-meme-dans-le-noir** — produit `cmwzhy9p4013vd8fk3omrw2w1`, statut **ACTIF**.
+
+Vérifié depuis l'extérieur (Playwright, ordinateur + iPhone 13) : page 200, titre hero exact, 4 illustrations SVG rendues, aucun débordement, aucune erreur JS, livraison gratuite dans le formulaire (`shippingRates: isFree true, 0.00`), carte LumiGuard™ visible sur la page d'accueil (22 900 FCFA). Captures : `docs/lumiguard/screenshots/live-*.png`.
+
+**Comment la landing page est hébergée.** eComPRO n'exécute pas de code personnalisé ; la page est donc le **produit eComPRO lui‑même** : galerie + bloc de commande natif (paiement à la livraison) + la description, réécrite en landing page complète (hero, problème, révélation, avant/après, démonstration, avantages, fonctionnement, usages, produit + comparaison, offre, confiance, FAQ, CTA final). Source : `scripts/lumiguard-ecompro-description.mjs` → `docs/lumiguard/ecompro-description.html`.
+
+Contraintes mesurées sur la description : **20 000 caractères max** ; `<style>`, `<script>`, formulaires, `<details>`, filtres/dégradés SVG et images externes sont supprimés ; les liens s'ouvrent dans un nouvel onglet. D'où : styles en ligne, SVG simples, aucun lien, aucune animation JS. La version Next.js animée (`/lumiguard`) reste dans le dépôt pour un hébergement séparé.
+
+**À corriger dans le tableau de bord (non exposé par le MCP) :**
+1. **Bandeau de prix erroné** affiché sur LumiGuard™ (et Securimax) : « ÉCONOMISE 5 000 FCFA ! 34 900 FCFA → 29 900 FCFA seulement ! » — ancien message ContourPro, faux pour un produit à 22 900 FCFA. À supprimer en priorité.
+2. **Offres de quantité non configurées** (`offers: null`) : le formulaire ne vend aujourd'hui qu'un rouleau à 22 900 FCFA. Créez les paliers 2 → −15 %, 3 → −20 % (voir §3) pour que les packs annoncés soient appliqués.
+3. **Photos** : galerie vide. Téléversez les 9 visuels de `public/lumiguard/gallery/assets/` (ou de vraies photos). L'envoi automatique a été bloqué : il exigeait un hébergeur public tiers.
+
+Pixel : laissé en USD comme demandé.
+
+---
+
+## 1. Statut initial (avant mise en ligne)
 
 | Élément | Statut |
 |---|---|

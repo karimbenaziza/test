@@ -21,12 +21,9 @@ export const STORE = {
   cashOnDelivery: true,
   /** Store setting is empty (get_store → whatsapp: null). Card hidden while null. */
   whatsapp: null as string | null,
-  /**
-   * No delivery rate is configured on the store yet (get_store → delivery_rates: []).
-   * Fees are shown by the eComPRO order form before confirmation; we never
-   * promise free delivery or a delay here.
-   */
-  deliveryFeeLabel: null as string | null,
+  /** Confirmed by the owner (2026-11-27) and live on the order form: shipping isFree = true. */
+  deliveryFeeLabel: "Offerte" as string | null,
+  freeDelivery: true,
 } as const;
 
 export const PRODUCT = {
@@ -85,6 +82,7 @@ export const isVerified = (key: string) => SPECS.some((s) => s.key === key && s.
 export const ANNOUNCEMENTS = [
   "Jusqu'à 20 % de réduction sur nos packs.",
   ...(STORE.cashOnDelivery ? ["Commandez maintenant, payez à la livraison."] : []),
+  ...(STORE.freeDelivery ? ["Livraison offerte."] : []),
   "Vos repères, même quand le courant est coupé.",
 ];
 
@@ -157,7 +155,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Quels sont les délais et frais de livraison ?",
-    a: "Les frais de livraison s'affichent dans le formulaire de commande, avant que vous ne confirmiez. Notre équipe vous contacte pour convenir de la livraison.",
+    a: "La livraison est offerte. Notre équipe vous appelle pour confirmer votre commande et convenir de la livraison.",
   },
 ];
 

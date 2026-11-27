@@ -49,7 +49,7 @@ export function Demonstration() {
 export function TrustSection() {
   const cards = [
     STORE.cashOnDelivery && { Icon: HandCoins, t: "Paiement à la livraison", d: "Réglez votre commande lorsque vous la recevez." },
-    { Icon: Truck, t: "Livraison", d: "Les frais de livraison s'affichent dans le formulaire, avant que vous ne confirmiez." },
+    { Icon: Truck, t: STORE.freeDelivery ? "Livraison offerte" : "Livraison", d: STORE.freeDelivery ? "Aucun frais de livraison à payer." : "Les frais de livraison s'affichent dans le formulaire, avant que vous ne confirmiez." },
     STORE.whatsapp && { Icon: MessageCircle, t: "Assistance WhatsApp", d: "Notre équipe vous accompagne pour vos questions.", href: `https://wa.me/${STORE.whatsapp.replace(/\D/g, "")}` },
     { Icon: ClipboardCheck, t: "Commande simple", d: "Choisissez votre pack et renseignez vos informations." },
   ].filter(Boolean) as { Icon: typeof Truck; t: string; d: string; href?: string }[];
